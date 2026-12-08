@@ -16,6 +16,8 @@ python3 main.py
 
 Stdlib only, no network, no dependencies. The sentence is 105 characters, one sentence, no links, no wallet addresses.
 
+Before writing, `main.py` checks the sentence is a single sentence of 1–280 characters (one period, no `!`/`?`, no link), and after writing it re-reads `entry.txt` to verify the file matches exactly.
+
 ## Competition
 
 Entry for [One sentence that makes a stranger smile](https://make.fun/bounty/u-nimble-marten-76-one-sentence-that-makes-a-stranger-f3294083) on make.fun.
