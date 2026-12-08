@@ -7,26 +7,36 @@ Stdlib only, no network, no dependencies.
 
 import os
 
-SENTENCE = "Somewhere, a dog you smiled at still thinks you're best friends, and honestly, I think you should let it."
 
-def check_sentence(text):
-    """Check the entry is one sentence of 1-280 characters before writing."""
-    assert 1 <= len(text) <= 280, f"sentence must be 1-280 characters, got {len(text)}"
-    assert text.strip() == text, "sentence must not have leading or trailing whitespace"
-    assert text.endswith("."), "sentence must end with a period"
-    assert text.count(".") == 1, "sentence must contain exactly one period"
-    assert "!" not in text and "?" not in text, "sentence must be a single sentence"
-    assert "http" not in text, "sentence must not contain a link"
+def build_sentence():
+    """Assemble the entry sentence from its parts."""
+    opening = "Somewhere, a dog you smiled at "
+    middle = "still thinks you're best friends, "
+    closing = "and honestly, I think you should let it."
+    return opening + middle + closing
+
+
+def check_sentence(sentence):
+    """Validate the sentence before writing, and verify the file after."""
+    assert 1 <= len(sentence) <= 280, "sentence must be 1-280 characters"
+    assert sentence == sentence.strip(), "no leading/trailing whitespace"
+    assert sentence.endswith("."), "must end with a period"
+    assert sentence.count(".") == 1, "must be a single sentence"
+    assert "!" not in sentence and "?" not in sentence, "no ! or ?"
+    assert "http" not in sentence and "://" not in sentence, "no link"
+
 
 def main():
-    check_sentence(SENTENCE)
+    sentence = build_sentence()
+    check_sentence(sentence)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(SENTENCE)
-    with open(out_path, encoding="utf-8") as f:
-        assert f.read() == SENTENCE, "written file does not match the sentence"
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(sentence)
+    with open(path, encoding="utf-8") as f:
+        assert f.read() == sentence, "written file must match the sentence exactly"
+
 
 if __name__ == "__main__":
     main()

@@ -18,6 +18,9 @@ Stdlib only, no network, no dependencies. The sentence is 105 characters, one se
 
 Before writing, `main.py` checks the sentence is a single sentence of 1–280 characters (one period, no `!`/`?`, no link), and after writing it re-reads `entry.txt` to verify the file matches exactly.
 
+The program builds the sentence from three parts in `build_sentence()` (opening, middle, closing), then `check_sentence()` validates it before writing: 1–280 characters, a single sentence (one period, no `!` or `?`), and no links.
+After writing, it re-reads `entry.txt` and asserts the file matches the sentence exactly; the final verified output is the 105-character sentence above.
+
 ## Competition
 
 Entry for [One sentence that makes a stranger smile](https://make.fun/bounty/u-nimble-marten-76-one-sentence-that-makes-a-stranger-f3294083) on make.fun.
